@@ -1,6 +1,6 @@
 # MedComunia
 
-Projeto académico de engenharia de qualidade e testes de software para um sistema de gestão bibliotecária (controlo de acervo, empréstimos, devoluções, renovação de obras, bloqueio cadastral, cálculo de multas de **R$ 2,00/dia** e evolução com reserva prévia via WhatsApp)[cite: 1].
+Projeto académico de engenharia de qualidade e testes de software para um sistema de gestão bibliotecária (controlo de acervo, empréstimos, devoluções, renovação de obras, bloqueio cadastral, cálculo de multas de **R$ 2,00/dia** e evolução com reserva prévia via WhatsApp).
 
 ## Estrutura do repositório
 - `emprestimo.py`: modelo `Emprestimo` e regra de negócio em `EmprestimoService` (prazo de 14 dias, multa diária e bloqueio/notificação).
