@@ -26,3 +26,20 @@ def test_devolucao_com_atraso_bloqueia_e_notifica():
     assert multa == 2.0
     repo_mock.salvar_status.assert_called_once_with(1, bloqueado=True, multa=2.0)
     email_mock.enviar.assert_called_once()
+
+def test_calcular_multa_dias_negativos_lanca_erro():
+    service = EmprestimoService(repo=MagicMock(), email_client=MagicMock())
+    with pytest.raises(ValueError, match="não podem ser negativos"):
+        service.calcular_multa(-1)
+
+
+def test_devolucao_no_prazo_nao_bloqueia_nem_notifica():
+    repo_mock = MagicMock()
+    email_mock = MagicMock()
+    service = EmprestimoService(repo=repo_mock, email_client=email_mock)
+
+    multa = service.registrar_devolucao(Emprestimo(usuario_id=1, livro_id=10, dias_emprestimo=14))
+
+    assert multa == 0.0
+    repo_mock.salvar_status.assert_called_once_with(1, bloqueado=False, multa=0.0)
+    email_mock.enviar.assert_not_called()

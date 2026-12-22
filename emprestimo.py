@@ -28,3 +28,9 @@ class EmprestimoService:
             self.email_client.enviar(emprestimo.usuario_id, f"Multa pendente: R$ {multa:.2f}")
 
         return multa
+
+    def calcular_multa(self, dias_emprestimo: int) -> float:
+        if dias_emprestimo < 0:
+            raise ValueError("Os dias de empréstimo não podem ser negativos.")
+        atraso = max(0, dias_emprestimo - self.PRAZO_DIAS)
+        return atraso * self.MULTA_POR_DIA
